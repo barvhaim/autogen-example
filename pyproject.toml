@@ -1,0 +1,19 @@
+[project]
+name = "autogen-example"
+version = "0.1.0"
+description = "Demos of Microsoft AutoGen multi-agent patterns for the AI Agents course"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # AutoGen v0.4+ is split into layers. We use the high-level conversational
+    # layer (agentchat) plus the OpenAI model client from the extensions package.
+    "autogen-agentchat>=0.4",
+    "autogen-ext[openai]>=0.4",
+    "python-dotenv>=1.0",
+]
+
+[tool.uv]
+# AutoGen talks to OpenAI directly via autogen-ext[openai]. The same
+# OpenAIChatCompletionClient also drives the local-Ollama fallback
+# (LLM_PROVIDER=ollama) by pointing base_url at Ollama's OpenAI-compatible
+# endpoint — so there is nothing extra to install for offline runs.
